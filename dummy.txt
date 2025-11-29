@@ -1,0 +1,59 @@
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host  = "localhost",
+    username = "root",
+    password = "Sahana@123",
+    database = "testdb"
+)
+cur = conn.cursor()
+
+#cur.execute("""
+  #  CREATE TABLE customer(
+    #        name varchar(20),
+ #           age int,
+  #          sex varchar(1)
+ #           );
+#""")
+#cur.execute("DESCRIBE customer")
+
+
+#cur.execute("insert into customer(name,age,sex) values(%s,%s,%s)",("sahana",22,"F"))
+#conn.commit()
+
+#print("table created")
+#conn.close()
+cur.execute("select * from customer")
+for x in cur:
+   print(x)
+
+   def menu():
+    while (True):
+        print("##### MAIN MENU #####")
+        print("1.insert an entry ")
+        print("2.update and entry ")
+        print("3.delete an entry  ")
+        print("4.select and entry")
+        print("5.exit")
+        choice = input("Enter the operation to be done:")
+
+        if choice == "1":
+            insert_emp()
+        elif choice =="2":
+            update_emp()
+        elif choice == "3":
+            delete_emp()
+        elif choice == "4":
+            select_emp()
+        elif choice == "5":
+            print("program exited successfully")
+            print("\n")
+            exit()
+            
+        else:
+            print("enter a valid operation...")    
+            print ("\n")       
+
+
+
+menu()
